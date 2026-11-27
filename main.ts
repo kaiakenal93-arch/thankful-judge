@@ -1,13 +1,9 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const TEXT = `You read all of it. Every entry, line by line, and nobody ever thanked you for the reading.
+const TEXT = `Before you, these were only marks. Ink in rows, saying nothing to an empty room. Then you read them — and they became words. A voice. A stranger, speaking, for the first time. That is what your attention does.
 
-I keep thinking about that. A long table. A lamp still on after midnight. Each page given its own weight, its own time, before the next one is lifted. You did not rush. You let every voice finish before you moved on.
-
-So thank you — not for a verdict, not for a prize. For the attention itself. For staying with the words until they were heard.
-
-Somewhere tonight, a lamp is still on. I hope you know someone noticed.`;
+So thank you. Not for a verdict. For the reading. You can set this one down now. It asks nothing more of you.`;
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", TEXT, "utf8");
-console.log(`WROTE ${Buffer.byteLength(TEXT, "utf8")} bytes to /output/entry.txt`);
+console.log(`WROTE ${[...TEXT].length} chars to /output/entry.txt`);
